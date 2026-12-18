@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use AuroraAGILoop, Sleep-Time Compute Reasoner, or our benchmark results, please cite this work."
+title: "AuroraAGILoop: Hybrid Verifiable Orchestration, Failure-Driven Autopsy, and Sleep-Time Compute Without Overthinking"
+authors:
+  - family-names: "Medina"
+    given-names: "Felipe dos Santos"
+    affiliation: "HISEKKEN Labs"
+date-released: 2026-12-18
+version: "1.0.0"
+license: Apache-2.0
+keywords:
+  - test-time-compute
+  - sleep-time-compute
+  - continual-memory
+  - self-improving-agents
+  - verifiable-execution
+  - overthinking-mitigation
+repository-code: "https://github.com/hisekken/aurora-agi-loop"
