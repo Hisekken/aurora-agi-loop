@@ -26,6 +26,12 @@ python audit_clean_room.py
 2. `python -B -W error -m py_compile` on all modules.
 3. Full unit test suite (`unittest`) under `-B -W error`.
 
+## Public Benchmark Highlights (`v1.1.0` · Local `RTX 3060 6 GB`, `qwen2.5-coder:7b`, `$0.00` API cost)
+
+- **EvalPlus Combined (`n = 542`: HumanEval+ `164` + MBPP+ `378`):** `461/542` (`85.1%`) raw `pass@1` -> **`522/542` (`96.3%`, `+11.2 p.p.`)** with execution-verified loop.
+- **LiveCodeBench `test6` (Jan–Feb 2025, `n = 25` unseen):** `7B` + loop **`13/25` pub / `9/25` priv** (exceeding raw `Qwen2.5-Coder-14B` 4-bit at `8/25` / `6/25`).
+- **Compute-Matched Ablation (`Blind Best-of-4` vs. `Aurora Loop 4`, `n = 25`):** matched accuracy (`13/25` pub, `9/25` priv, exact McNemar `p = 1.0`) with **`-11.5%` tokens** (`15,051 -> 13,325`) and **`-11.3%` latency** (`631.1s -> 559.7s`).
+
 ## Paper
 
-See [`PAPER_AURORA_AGI_2026_PUBLIC.md`](./PAPER_AURORA_AGI_2026_PUBLIC.md) for the full technical report, public benchmark tables, and methodology.
+See [`PAPER_AURORA_AGI_2026_PUBLIC.md`](./PAPER_AURORA_AGI_2026_PUBLIC.md) for the full technical report, public benchmark tables, compute-matched ablation, limitations, and methodology.

@@ -5,8 +5,8 @@ authors:
   - family-names: "Medina"
     given-names: "Felipe dos Santos"
     affiliation: "HISEKKEN Labs"
-date-released: 2026-12-18
-version: "1.0.0"
+date-released: 2026-12-19
+version: "1.1.0"
 license: Apache-2.0
 keywords:
   - test-time-compute

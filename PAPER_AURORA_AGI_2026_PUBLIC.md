@@ -1,6 +1,6 @@
 # AuroraAGILoop: Hybrid Verifiable Orchestration, Failure-Driven Autopsy, and Sleep-Time Compute Without Overthinking
 
-**Date:** December 18, 2026  
+**Date:** December 19, 2026 (v1.1.0)  
 **Authors:** Felipe dos Santos Medina (HISEKKEN Labs)  
 **License:** Apache-2.0 (`CITATION.cff` included)  
 **Scope:** Clean-Room Public Research Release (100% reproducible, deterministic verification, zero proprietary secrets)
@@ -62,9 +62,36 @@ Across six experimental batteries and a local `HumanEval-10` run (`10/10` in `32
 
 **Key Takeaway:** Verbose CoT (`B`) completely collapses local throughput (`0/6` timeouts), while an overly aggressive `180`-token cap (`C`) truncates valid implementations. Optimal local code generation requires **direct execution without verbose CoT** combined with a **minimum safe completion budget (`>= 260` tokens)** and **TDD Autopsy retries**.
 
+### Table 3 — Official Public Code Benchmarks on Consumer `6 GB` GPU (`RTX 3060`, `qwen2.5-coder:7b`, `$0.00` API cost)
+
+| Benchmark | Split / Contamination | Raw `pass@1` | Execution-Verified Loop | Delta / Notes |
+|---|---|---:|---:|---|
+| **EvalPlus HumanEval+ v0.1.10** | `n = 164` (standard) | `143/164` (`87.2%`) | **`161/164` (`98.2%`)** | `+18` solved (`+11.0 p.p.`), iterative feedback rounds |
+| **EvalPlus MBPP+ v0.2.0** | `n = 378` (standard) | `318/378` (`84.1%`) | **`361/378` (`95.5%`)** | `+43` solved (`+11.4 p.p.`), iterative feedback rounds |
+| **EvalPlus Combined** | `n = 542` total | `461/542` (`85.1%`) | **`522/542` (`96.3%`)** | **`+61` solved (`+11.2 p.p.`)** on local `7B` |
+| **LiveCodeBench `test6`** | `n = 25` (Jan–Feb 2025, unseen) | `8/25` pub · `7/25` priv (`7B`) | **`13/25` pub (`52.0%`) · `9/25` priv (`36.0%`)** | Exceeds raw `Qwen2.5-Coder-14B` 4-bit (`8/25` pub · `6/25` priv) |
+
+### Table 4 — Compute-Matched Ablation (`LiveCodeBench test6`, `n = 25`, `qwen2.5-coder:7b`, `max_attempts = 4`)
+
+| Strategy (`max_attempts = 4`) | Public Passed | Private Passed | Total Tokens | Avg Tokens/Prob | Total Time |
+|---|---:|---:|---:|---:|---:|
+| **Blind Best-of-4** (independent retries + verifier) | `13/25` (`52.0%`) | `9/25` (`36.0%`) | `15,051` | `602.0` | `631.1s` |
+| **Aurora Loop 4** (traceback autopsy + verifier) | `13/25` (`52.0%`) | `9/25` (`36.0%`) | **`13,325` (`-11.5%`)** | **`533.0`** | **`559.7s` (`-11.3%`)** |
+
+- **Statistical test (exact two-sided McNemar, Aurora vs. Blind):** `p = 1.0` (`only_aurora = 1, only_blind = 1` on public; `0, 0` on private).
+- **Honest scientific conclusion:** The raw pass-rate jump on unseen 2025 problems (`8/25 -> 13/25`) comes predominantly from **test-time compute scaling with executable verification**, while feedback-guided autopsy achieves the **same accuracy using `11.5%` fewer tokens and `11.3%` less wall-clock time**.
+
 ---
 
-## 3. Reproducibility
+## 3. Limitations & Scope Clarification
+
+1. **Software Name (`AuroraAGILoop`):** The repository/package name is a software identifier for a verifiable orchestration loop—not a claim of Artificial General Intelligence.
+2. **Small Exploratory Batteries (`n = 3..6`):** Batteries 1–5 and Table 2 in this report are exploratory latency/timeout diagnostics; Battery 1 intentionally constrained frontier thinking tokens (`250–450`), and synchronous `TimeoutError`/`KeyError` failures in Batteries 3–5 reflect synchronous harness/latency limits rather than theoretical reasoning ceilings. For generalizable coding accuracy, refer to **Tables 3 and 4** (`EvalPlus n = 542` and `LiveCodeBench 2025 n = 25`).
+3. **Need for Larger Unseen Ablations:** While Table 4 establishes token/latency savings (`-11.5%` tokens, `-11.3%` time) at matched compute on `n = 25` unseen problems, demonstrating statistically significant accuracy separation (`p < 0.05`) over blind best-of-`k` requires larger unseen problem sets.
+
+---
+
+## 4. Reproducibility
 
 Run the standalone Clean-Room audit and unit test suite (`17/17` tests, zero external API calls):
 
